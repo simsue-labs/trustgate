@@ -61,7 +61,8 @@ scripts/
   demo.mjs             end-to-end purchase
 test/                  node:test suites (hash chain, payment verification, badge decisions)
 docs/                  architecture and go-live plan
-web/                   static dashboard published on GitHub Pages
+index.html             static dashboard published on GitHub Pages
+.well-known/           Agent Card served at AGENT_URI
 ```
 
 ## Run it
@@ -100,7 +101,7 @@ OWNER_ACCOUNT_FILE=keys/seller/account.export.json node scripts/anchor-audit.mjs
 | `CONCORDIUM_NETWORK` | `testnet` | `testnet` / `mainnet` for registry calls |
 | `WALLET_PROXY_URL` | `https://wallet-proxy.testnet.concordium.com` | HTTPS chain access |
 | `AGENT_URI` | GitHub Pages URL | where the Agent Card is served |
-| `CARD_FILE` | `web/.well-known/agent-card.json` | bytes that are hashed and anchored |
+| `CARD_FILE` | `.well-known/agent-card.json` | bytes that are hashed and anchored |
 | `PRICE_MICRO_CCD` | `1000000` | price of one report (1 CCD) |
 | `REQUIRE_BUYER_BADGE` | `true` | refuse to serve a payer without a valid badge |
 

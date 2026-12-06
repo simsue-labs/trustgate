@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Regenerate web/dashboard.json from the on-chain state and the local audit log, so the static
+// Regenerate dashboard.json from the on-chain state and the local audit log, so the static
 // dashboard always shows real values (it fetches this file at runtime - same origin, no CORS).
 import fs from 'node:fs';
 import { AuditLog } from '../src/audit.js';
 import { checkBadge } from '../src/registry.js';
 
-const OUT = process.env.DASHBOARD_FILE ?? 'web/dashboard.json';
+const OUT = process.env.DASHBOARD_FILE ?? 'dashboard.json';
 const STATE_FILE = process.env.AGENT_STATE_FILE ?? 'data/agent.json';
 const AUDIT_FILE = process.env.AUDIT_FILE ?? 'data/audit.jsonl';
 const ANCHOR_FILE = process.env.ANCHOR_FILE ?? 'data/anchor.json';
@@ -18,8 +18,8 @@ const audit = new AuditLog(AUDIT_FILE);
 const verification = audit.verify();
 const check = agent?.tokenAddress ? await checkBadge(agent.tokenAddress).catch(() => null) : null;
 
-const card = fs.existsSync('web/.well-known/agent-card.json')
-  ? JSON.parse(fs.readFileSync('web/.well-known/agent-card.json', 'utf8'))
+const card = fs.existsSync('.well-known/agent-card.json')
+  ? JSON.parse(fs.readFileSync('.well-known/agent-card.json', 'utf8'))
   : null;
 
 const out = {
@@ -42,6 +42,6 @@ const out = {
   records: audit.slice(-20),
 };
 
-fs.mkdirSync('web', { recursive: true });
+fs.mkdirSync('', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
 console.log(`wrote ${OUT}: agent ${agent?.tokenId ?? '?'}, ${audit.length} audit records`);

@@ -15,7 +15,7 @@ import { AuditLog } from './audit.js';
 const cfg = {
   port: Number(process.env.PORT ?? 4020),
   priceMicroCcd: process.env.PRICE_MICRO_CCD ?? '1000000', // 1 CCD
-  cardFile: process.env.CARD_FILE ?? 'web/.well-known/agent-card.json',
+  cardFile: process.env.CARD_FILE ?? '.well-known/agent-card.json',
   auditFile: process.env.AUDIT_FILE ?? 'data/audit.jsonl',
   anchorFile: process.env.ANCHOR_FILE ?? 'data/anchor.json',
   requireBuyerBadge: (process.env.REQUIRE_BUYER_BADGE ?? 'true') === 'true',

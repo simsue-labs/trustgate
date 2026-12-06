@@ -10,7 +10,7 @@ import { loadAccount } from '../src/chain.js';
 import { buildAgentCard } from '../src/registry.js';
 import { sha256 } from './lib/hash.mjs';
 
-const CARD_FILE = process.env.CARD_FILE ?? 'web/.well-known/agent-card.json';
+const CARD_FILE = process.env.CARD_FILE ?? '.well-known/agent-card.json';
 const AGENT_URI = process.env.AGENT_URI ?? 'https://simsue-labs.github.io/trustgate/.well-known/agent-card.json';
 const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL ?? 'http://localhost:4020';
 const account = loadAccount(process.env.OWNER_ACCOUNT_FILE ?? 'keys/seller/account.export.json');
