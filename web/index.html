@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrustGate — accountable agent payments</title>
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --panel: #121821;
+        --line: #1f2937;
+        --text: #e6edf3;
+        --muted: #8b9bb0;
+        --accent: #4cc9a6;
+        --accent-2: #7aa2f7;
+        --warn: #f7768e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(1200px 600px at 10% -10%, #16324a 0%, transparent 60%), var(--bg);
+        color: var(--text);
+        font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+      header { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; }
+      h1 { font-size: 34px; margin: 0; letter-spacing: -0.02em; }
+      h1 span { color: var(--accent); }
+      .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+      .lede { color: var(--muted); max-width: 760px; margin: 12px 0 32px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+      .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+      .kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; font-size: 13.5px; }
+      .kv dt { color: var(--muted); }
+      .kv dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+      .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border-radius: 999px; padding: 3px 10px; border: 1px solid; }
+      .ok { color: var(--accent); border-color: #1f6f5c; background: #0f2b25; }
+      .bad { color: var(--warn); border-color: #6b2233; background: #2a1119; }
+      .flow { display: grid; gap: 10px; margin-top: 8px; }
+      .step { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: 13.5px; }
+      .num { width: 24px; height: 24px; border-radius: 50%; background: #16202c; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; color: var(--accent-2); }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 500; }
+      a { color: var(--accent-2); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+      footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+      .banner { border-left: 3px solid var(--accent); padding-left: 14px; color: var(--muted); margin: 0 0 28px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Trust<span>Gate</span></h1>
+        <div>
+          <span class="tag" id="net">concordium testnet</span>
+          <span class="tag" id="token">agent #—</span>
+        </div>
+      </header>
+      <p class="lede">
+        A buying agent will not pay an address it cannot account for. TrustGate verifies the seller's
+        <strong>Verified by Concordium</strong> badge, pays an x402 invoice in CCD, and records every step in a
+        hash-chained audit log whose head is anchored on chain.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Registered agent</h2>
+          <dl class="kv" id="agent"></dl>
+        </div>
+        <div class="card">
+          <h2>Trust decision</h2>
+          <div id="trust"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: 16px">
+        <div class="card" style="grid-column: 1 / -1">
+          <h2>The exchange</h2>
+          <div class="flow">
+            <div class="step"><div class="num">1</div><div>Buyer fetches the Agent Card from <span class="mono">agent_uri</span> and hashes it.</div></div>
+            <div class="step"><div class="num">2</div><div>The hash is compared with the <span class="mono">metadata_hash</span> anchored in CIS-8004, and the badge block is verified — otherwise the buyer never sends money.</div></div>
+            <div class="step"><div class="num">3</div><div>The buyer requests the report and receives <span class="mono">402</span> with an x402 invoice (price, <span class="mono">payTo</span>, memo, network).</div></div>
+            <div class="step"><div class="num">4</div><div>Payment is a CCD transfer carrying the invoice memo. The seller re-reads the chain and verifies amount, memo and outcome.</div></div>
+            <div class="step"><div class="num">5</div><div>The seller checks the <em>buyer's</em> badge before serving, then returns the report plus a receipt and the audit head.</div></div>
+            <div class="step"><div class="num">6</div><div>The audit head is anchored on chain as <span class="mono">auditRoot</span> metadata, so the history can be checked by anyone later.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: 16px">
+        <div class="card">
+          <h2>Audit chain</h2>
+          <dl class="kv" id="audit"></dl>
+        </div>
+        <div class="card">
+          <h2>Recent records</h2>
+          <table id="records"><thead><tr><th>#</th><th>action</th><th>hash</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <footer>
+        Testnet build. Test CCD has no value. Source and evidence:
+        <a id="repo" href="https://github.com/simsue-labs/trustgate">github.com/simsue-labs/trustgate</a>.
+      </footer>
+    </div>
+
+    <script>
+      const short = (s, n = 10) => (s && s.length > n * 2 ? `${s.slice(0, n)}…${s.slice(-6)}` : s ?? '—');
+      const el = (tag, attrs = {}, text) => {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      fetch('./dashboard.json')
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then(render)
+        .catch(() => {
+          document.getElementById('agent').appendChild(el('dd', {}, 'dashboard.json not generated yet — run scripts/build-dashboard.mjs'));
+        });
+
+      function render(d) {
+        const a = d.agent ?? {};
+        document.getElementById('token').textContent = `agent #${a.tokenId ?? '—'}`;
+        document.getElementById('net').textContent = a.network ?? 'concordium testnet';
+
+        const rows = [
+          ['name', d.card?.name ?? 'TrustGate Diligence Agent'],
+          ['token id', String(a.tokenId ?? '—')],
+          ['token address', a.tokenAddress ?? '—'],
+          ['owner', a.owner ?? '—'],
+          ['agent_uri', a.agentUri ?? '—'],
+          ['card sha-256', a.cardHash ?? '—'],
+          ['register tx', a.registerTx ?? '—'],
+          ['badge tx', a.badgeTx ?? '—'],
+        ];
+        const dl = document.getElementById('agent');
+        for (const [k, v] of rows) {
+          dl.appendChild(el('dt', {}, k));
+          const dd = el('dd');
+          if (k.includes('tx') && v && v !== '—') {
+            const link = el('a', { href: `https://testnet.ccdscan.io/?daccntx=${v}`, target: '_blank', rel: 'noreferrer' }, v);
+            dd.appendChild(link);
+          } else {
+            dd.textContent = v;
+          }
+          dl.appendChild(dd);
+        }
+
+        const trust = document.getElementById('trust');
+        const ok = d.verification?.badge_valid === true;
+        trust.appendChild(el('span', { class: `pill ${ok ? 'ok' : 'bad'}` }, ok ? '✓ Verified by Concordium' : '✕ not verified'));
+        const p = el('p', { style: 'color: var(--muted); font-size: 13px; margin: 12px 0 0' },
+          ok
+            ? 'The card served at agent_uri hashes to the value anchored in CIS-8004, the agent is Active, and the badge block resolves to this registration.'
+            : 'The registry did not confirm this agent. A buyer agent would refuse to pay.');
+        trust.appendChild(p);
+        if (d.verification?.verify_url) {
+          trust.appendChild(el('p', { style: 'font-size: 12.5px; margin: 10px 0 0' })).appendChild(
+            el('a', { href: d.verification.verify_url, target: '_blank', rel: 'noreferrer' }, 'open the live badge check →'),
+          );
+        }
+
+        const audit = document.getElementById('audit');
+        const ann = d.anchor ?? {};
+        for (const [k, v] of [
+          ['records', String(d.audit?.count ?? 0)],
+          ['head root', short(d.audit?.root, 16)],
+          ['chain valid', d.audit?.chainValid ? 'yes' : 'no'],
+          ['anchored root', short(ann.root, 16)],
+          ['anchor tx', ann.txHash ?? '—'],
+        ]) {
+          audit.appendChild(el('dt', {}, k));
+          audit.appendChild(el('dd', {}, v));
+        }
+
+        const body = document.querySelector('#records tbody');
+        for (const r of (d.records ?? []).slice(-8).reverse()) {
+          const tr = el('tr');
+          tr.appendChild(el('td', {}, String(r.seq)));
+          tr.appendChild(el('td', {}, r.action));
+          tr.appendChild(el('td', { title: r.hash }, short(r.hash, 8)));
+          body.appendChild(tr);
+        }
+      }
+    </script>
+  </body>
+</html>

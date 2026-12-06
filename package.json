@@ -1,0 +1,24 @@
+{
+  "name": "trustgate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Badge-gated agent payments with an on-chain audit anchor, on Concordium testnet.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "create-account": "node scripts/create-account.mjs",
+    "register-agent": "node scripts/register-agent.mjs",
+    "anchor-audit": "node scripts/anchor-audit.mjs",
+    "demo": "node scripts/demo.mjs",
+    "serve": "node src/server.js",
+    "mcp": "node src/mcp-server.js",
+    "dashboard": "node scripts/build-dashboard.mjs"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0"
+  }
+}

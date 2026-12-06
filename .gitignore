@@ -1,0 +1,13 @@
+# secrets
+keys/
+*.export.json
+.env
+.env.*
+!.env.example
+
+# runtime data
+data/
+audit-log.jsonl
+node_modules/
+npm-debug.log*
+.DS_Store
