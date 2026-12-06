@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-06T11:23:12.536Z",
+  "agent": null,
+  "card": {
+    "name": "TrustGate Diligence Agent",
+    "description": "Sells a paid counterparty due-diligence report for Concordium accounts: badge validity, owner, balances and payment history. Each report is paid for with an x402 invoice settled in CCD on Concordium, and every step is written to a hash-chained audit log anchored in this agent on-chain metadata."
+  },
+  "verification": null,
+  "audit": {
+    "count": 0,
+    "root": "0000000000000000000000000000000000000000000000000000000000000000",
+    "chainValid": true
+  },
+  "anchor": null,
+  "records": []
+}

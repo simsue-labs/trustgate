@@ -42,6 +42,7 @@ const out = {
   records: audit.slice(-20),
 };
 
-fs.mkdirSync('', { recursive: true });
+const dir = OUT.includes('/') ? OUT.slice(0, OUT.lastIndexOf('/')) : '';
+if (dir) fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
 console.log(`wrote ${OUT}: agent ${agent?.tokenId ?? '?'}, ${audit.length} audit records`);
