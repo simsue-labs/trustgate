@@ -15,3 +15,9 @@ npm-debug.log*
 # video build artefacts (the rendered video is in demo/)
 video/music.mp3
 video/list.txt
+
+# scratch
+demo.log
+srv.log
+s2.mjs
+s3.mjs

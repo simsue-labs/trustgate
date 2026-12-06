@@ -179,7 +179,7 @@ footer(d, 5, 13)
 slides.append((img, 12))
 
 # ---------------------------------------------------------------- 6 demo run
-demo = open("video/demo.log").read().splitlines()
+demo = open("../../demo.log").read().splitlines()
 keep = [l for l in demo if l.strip() and not l.startswith("file://") and not l.strip().startswith("at ") and "Node.js" not in l]
 keep = keep[:26]
 img, d = new_slide("It works - end to end")
