@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Buyer agent CLI.
 //
-//   node src/cli.js --url http://localhost:4020 --address <ccd account> [--max 2000000]
+//   node src/cli.js --url http://127.0.0.1:4020 --address <ccd account> [--max 2000000]
 //
 // It verifies the seller's Verified by Concordium badge, pays the invoice in CCD, presents the
 // settlement hash, and prints the report together with the receipt and the audit anchor.
@@ -20,7 +20,7 @@ const args = Object.fromEntries(
     }),
 );
 
-const baseUrl = args.url ?? 'http://localhost:4020';
+const baseUrl = args.url ?? 'http://127.0.0.1:4020';
 const address = args.address ?? process.env.REPORT_SUBJECT;
 const maxMicroCcd = BigInt(args.max ?? process.env.MAX_MICRO_CCD ?? '2000000');
 const account = loadAccount(process.env.BUYER_ACCOUNT_FILE ?? 'keys/buyer/account.export.json');

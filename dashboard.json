@@ -1,16 +1,145 @@
 {
-  "generatedAt": "2026-12-06T11:23:12.536Z",
-  "agent": null,
+  "generatedAt": "2026-12-06T11:39:14.187Z",
+  "agent": {
+    "owner": "3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP",
+    "agentUri": "https://simsue-labs.github.io/trustgate/.well-known/agent-card.json",
+    "cardHash": "312a14366068faf0c9a687356bf4063ff6d916bc9ce77104477ecd0ff3b4772b",
+    "registerTx": "b350b604f606d46e394bf750d3ca5fddecb8a1dd7baf7099affb6455bd4ed525",
+    "contract": {
+      "index": 12802,
+      "subindex": 0
+    },
+    "tokenId": 1822,
+    "tokenAddress": "JyP9UTGNfNKr7EEBr4Wg5",
+    "registeredAt": "2026-12-06T11:24:01.845Z",
+    "badgeTx": "5301696ddbd20b7db0ec1d05d08a4eab2363b73a782a510c4282c844f1cc2ebe",
+    "network": "concordium testnet"
+  },
   "card": {
     "name": "TrustGate Diligence Agent",
     "description": "Sells a paid counterparty due-diligence report for Concordium accounts: badge validity, owner, balances and payment history. Each report is paid for with an x402 invoice settled in CCD on Concordium, and every step is written to a hash-chained audit log anchored in this agent on-chain metadata."
   },
-  "verification": null,
+  "verification": {
+    "badge_valid": true,
+    "token_id": 1822,
+    "card_sha256": "312a14366068faf0c9a687356bf4063ff6d916bc9ce77104477ecd0ff3b4772b",
+    "checks": {
+      "on_chain_agent_found": true,
+      "status_active": true,
+      "has_agent_uri": true,
+      "card_fetched": true,
+      "hash_matches_on_chain": true,
+      "badge_present": true,
+      "badge_embedding": "extension",
+      "badge_well_formed": true,
+      "token_address_matches": true,
+      "owner_matches": true,
+      "contracts_match": true,
+      "verify_present": true,
+      "extension_conformant": true,
+      "verification_present": true,
+      "verify_url_matches": true
+    },
+    "verify_url": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UTGNfNKr7EEBr4Wg5"
+  },
   "audit": {
-    "count": 0,
-    "root": "0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 6,
+    "root": "e03bf3abc517a5e4e8be601beab03d69aff676998b1bd3ee4d0450dcdc813f69",
     "chainValid": true
   },
-  "anchor": null,
-  "records": []
+  "anchor": {
+    "root": "e03bf3abc517a5e4e8be601beab03d69aff676998b1bd3ee4d0450dcdc813f69",
+    "count": 6,
+    "tokenId": 1822,
+    "tokenAddress": "JyP9UTGNfNKr7EEBr4Wg5",
+    "metadataKey": "auditRoot",
+    "txHash": "310aa5720379c37db09cdcccfdf3c27f08bfdebae586031501bc64314f3b2f0b",
+    "anchoredAt": "2026-12-06T11:39:07.362Z"
+  },
+  "records": [
+    {
+      "seq": 0,
+      "ts": "2026-12-06T11:32:02.133Z",
+      "actor": "seller",
+      "action": "invoice_issued",
+      "subject": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+      "data": {
+        "invoiceId": "b787ac5e564de3f045d522a9",
+        "amountMicroCcd": "1000000"
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a6fd14a73c80292267706bce2bb96e84c6138e90305bae33f14d52f669c87726"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-12-06T11:34:12.699Z",
+      "actor": "seller",
+      "action": "invoice_issued",
+      "subject": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+      "data": {
+        "invoiceId": "4ec22c6b8cee305c2edd6509",
+        "amountMicroCcd": "1000000"
+      },
+      "prevHash": "a6fd14a73c80292267706bce2bb96e84c6138e90305bae33f14d52f669c87726",
+      "hash": "248ce22b84a1f1067f9e565cef82648e607e53ff32107c8f0cb964d43c16c118"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-06T11:34:20.974Z",
+      "actor": "seller",
+      "action": "payment_verified",
+      "subject": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+      "data": {
+        "invoiceId": "4ec22c6b8cee305c2edd6509",
+        "txHash": "4924430d2089d037dcb2d6f402c1039a98cd5dc4506cfa50c865ac9bc2517a9d",
+        "paidBy": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+        "amountMicroCcd": "1000000",
+        "payerVerified": false
+      },
+      "prevHash": "248ce22b84a1f1067f9e565cef82648e607e53ff32107c8f0cb964d43c16c118",
+      "hash": "45b5ebe9dea39c0dc70ecedc5733c23765b57a2f8b7a621087d969fb44b62e56"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-06T11:35:52.277Z",
+      "actor": "seller",
+      "action": "invoice_issued",
+      "subject": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+      "data": {
+        "invoiceId": "3319acc4e7bd54e667378084",
+        "amountMicroCcd": "1000000"
+      },
+      "prevHash": "45b5ebe9dea39c0dc70ecedc5733c23765b57a2f8b7a621087d969fb44b62e56",
+      "hash": "64fcc45a1bbfa19dd60284bf9770bd936de42bb32abe5b42b6bd6d3fd2313dfd"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-06T11:36:00.612Z",
+      "actor": "seller",
+      "action": "payment_verified",
+      "subject": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+      "data": {
+        "invoiceId": "3319acc4e7bd54e667378084",
+        "txHash": "017abbdddc1c8e6aad281940d51dc949e2aea0507a08444863d5d819514119d3",
+        "paidBy": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+        "amountMicroCcd": "1000000",
+        "payerVerified": true
+      },
+      "prevHash": "64fcc45a1bbfa19dd60284bf9770bd936de42bb32abe5b42b6bd6d3fd2313dfd",
+      "hash": "86b64065f6aa0fc6efe949d74d97d2009ebf8630b39ab942b36b3e36874e9aae"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-06T11:36:01.388Z",
+      "actor": "seller",
+      "action": "resource_served",
+      "subject": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+      "data": {
+        "invoiceId": "3319acc4e7bd54e667378084",
+        "reportHash": "afa0316e92e2c5b5556f2f0a667ab3745c563d4614b3f5b1aa3a1a8f67ea5092"
+      },
+      "prevHash": "86b64065f6aa0fc6efe949d74d97d2009ebf8630b39ab942b36b3e36874e9aae",
+      "hash": "e03bf3abc517a5e4e8be601beab03d69aff676998b1bd3ee4d0450dcdc813f69"
+    }
+  ]
 }

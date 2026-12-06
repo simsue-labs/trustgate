@@ -177,6 +177,10 @@ export async function updateContract(chain, account, { contract, receiveName, pa
   const tx = await buildContractUpdate(account, { contract, receiveName, parameterHex, nonce, energy });
   const bytes = await signToBlockItem(account, tx);
   const id = await chain.submitRaw(bytes);
-  await chain.waitFinalized(id);
+  const status = await chain.waitFinalized(id);
+  // A contract call can finalize and still have been rejected by the contract logic.
+  if (status.outcome && status.outcome !== 'success') {
+    throw new ChainError(`contract call ${receiveName} rejected: ${status.rejectReason ?? status.outcome}`);
+  }
   return id;
 }

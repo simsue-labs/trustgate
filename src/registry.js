@@ -36,15 +36,47 @@ export async function contractInfo() {
   return mcpCall('contract_info', {});
 }
 
-/** Badge + card verification for one agent (by token address) or an owner account. */
+/** Accept a base58 address, a CAIP-10 account (`ccd:<net>:<addr>`) or a CIS-2 token address (`ccd:<net>/cis-2:<addr>`). */
+export function normalizeSubject(id) {
+  if (!id) return id;
+  const token = String(id).match(/cis-2:(.+)$/);
+  if (token) return token[1];
+  const parts = String(id).split(':');
+  return parts[parts.length - 1];
+}
+
+function canonical(agent, envelope) {
+  return {
+    trusted: false,
+    badgeValid: agent?.badge_valid === true,
+    tokenId: agent?.token_id ?? null,
+    tokenAddress: agent?.token_address ?? null,
+    agentUri: agent?.agent_uri ?? null,
+    cardSha256: agent?.card_sha256 ?? null,
+    owner: agent?.on_chain?.owner_account ?? null,
+    status: agent?.on_chain?.status ?? null,
+    checks: agent?.checks ?? {},
+    issues: agent?.issues ?? [],
+    network: envelope?.network ?? NETWORK,
+  };
+}
+
+/**
+ * Badge + card verification. The registry answers by token address with one report, and by owner
+ * account with one report per agent that account owns; both are normalised here.
+ */
 export async function checkBadge(id) {
-  const res = await fetch(`${REST_URL}/v1/check-badge/${encodeURIComponent(id)}`);
+  const res = await fetch(
+    `${REST_URL}/v1/check-badge/${encodeURIComponent(normalizeSubject(id))}?network=${NETWORK}`,
+  );
   if (!res.ok) throw new Error(`check-badge -> ${res.status}`);
-  return res.json();
+  const body = await res.json();
+  const agent = Array.isArray(body.agents) ? body.agents.find((a) => a.badge_valid) ?? body.agents[0] ?? null : body;
+  return canonical(agent, body);
 }
 
 export async function verifyAgentCard(tokenAddress) {
-  const res = await fetch(`${REST_URL}/v1/verify-agent-card/${encodeURIComponent(tokenAddress)}`);
+  const res = await fetch(`${REST_URL}/v1/verify-agent-card/${encodeURIComponent(normalizeSubject(tokenAddress))}?network=${NETWORK}`);
   if (!res.ok) throw new Error(`verify-agent-card -> ${res.status}`);
   return res.json();
 }
@@ -57,21 +89,16 @@ export async function verifyAgentCard(tokenAddress) {
 export async function verifyCounterparty(agentOrOwner) {
   const report = await checkBadge(agentOrOwner);
   const reasons = [];
-  if (!report.on_chain?.owner_account) reasons.push('no on-chain registration');
-  if (report.on_chain?.status !== 'Active') reasons.push(`agent status is ${report.on_chain?.status ?? 'unknown'}`);
-  if (!report.checks?.hash_matches_on_chain) reasons.push('agent card hash does not match the on-chain anchor');
-  if (!report.checks?.badge_present) reasons.push('card carries no Verified by Concordium badge block');
-  if (!report.badge_valid) reasons.push('badge block is not valid for this registration');
+  if (!report.owner) reasons.push('no on-chain registration');
+  if (report.status && report.status !== 'Active') reasons.push(`agent status is ${report.status}`);
+  if (!report.status) reasons.push('agent status is unknown');
+  if (report.owner && !report.checks?.hash_matches_on_chain) reasons.push('agent card hash does not match the on-chain anchor');
+  if (report.owner && !report.checks?.badge_present) reasons.push('card carries no Verified by Concordium badge block');
+  if (report.owner && !report.badgeValid) reasons.push('badge block is not valid for this registration');
   return {
-    trusted: report.badge_valid === true && reasons.length === 0,
+    ...report,
+    trusted: report.badgeValid === true && reasons.length === 0,
     reasons,
-    tokenId: report.token_id ?? null,
-    tokenAddress: report.token_address ?? null,
-    owner: report.on_chain?.owner_account ?? null,
-    agentUri: report.agent_uri ?? null,
-    cardSha256: report.card_sha256 ?? null,
-    checks: report.checks ?? {},
-    raw: report,
   };
 }
 

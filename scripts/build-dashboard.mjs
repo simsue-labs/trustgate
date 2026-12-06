@@ -28,12 +28,12 @@ const out = {
   card: card ? { name: card.name, description: card.description } : null,
   verification: check
     ? {
-        badge_valid: check.badge_valid,
-        token_id: check.token_id,
-        card_sha256: check.card_sha256,
+        badge_valid: check.badgeValid,
+        token_id: check.tokenId,
+        card_sha256: check.cardSha256,
         checks: check.checks,
-        verify_url: check.token_address
-          ? `https://agent-registry-mcp.concordium.com/v1/check-badge/${check.token_address}`
+        verify_url: check.tokenAddress
+          ? `https://agent-registry-mcp.concordium.com/v1/badge-check/${check.tokenAddress}`
           : null,
       }
     : null,

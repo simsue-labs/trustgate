@@ -110,7 +110,56 @@ private key to read or judge — the on-chain evidence is public.
 
 ## On-chain evidence
 
-<!-- EVIDENCE -->
+Everything below is public on Concordium testnet and can be re-checked without running this code.
+
+### Agents in the CIS-8004 registry (testnet contract `<12802,0>`)
+
+| | Diligence agent (seller) | Procurement agent (buyer) |
+| --- | --- | --- |
+| token id | **1822** | **1823** |
+| token address | `JyP9UTGNfNKr7EEBr4Wg5` | `JyP9UUMrbPpmwMTyzA8J9` |
+| owner account | `3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP` | `3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9` |
+| Agent Card | [`.well-known/agent-card.json`](https://simsue-labs.github.io/trustgate/.well-known/agent-card.json) | [`.well-known/buyer-agent-card.json`](https://simsue-labs.github.io/trustgate/.well-known/buyer-agent-card.json) |
+| card SHA-256 | `312a14366068faf0c9a687356bf4063ff6d916bc9ce77104477ecd0ff3b4772b` | `d3eecd4e2114eabf06a45aa4084a341c9e840562f603eb5e70f310deda6f0c38` |
+| register tx | `b350b604f606d46e394bf750d3ca5fddecb8a1dd7baf7099affb6455bd4ed525` | `c9a92affcec621043fb31f4f4e21cbb8a25206b80a9ee3ec5c35a03d02e3d6f6` |
+| badge attached (setAgentURI) | `5301696ddbd20b7db0ec1d05d08a4eab2363b73a782a510c4282c844f1cc2ebe` | `4e14fa8b222f663c79e90147994bee39c6c068ab6e5a5c3cd6bc007caf2ee0d6` |
+
+Badge checks (live, third-party verifiable):
+
+* seller — https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UTGNfNKr7EEBr4Wg5
+* buyer — https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UUMrbPpmwMTyzA8J9
+
+Both return `badge_valid: true` with an empty `issues` list, i.e. the served card hash equals
+`metadata_hash` on chain and the badge resolves to the registration.
+
+### A settled sale
+
+* buyer → seller, 1 CCD, memo `tg:3319acc4e7bd54e667378084`:
+  `017abbdddc1c8e6aad281940d51dc949e2aea0507a08444863d5d819514119d3`
+* the report served for that payment, its receipt and the audit records:
+  `data/audit.jsonl` in the running agent (hash chain root below)
+* payer account after the sale: `3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9`
+
+### Audit anchor
+
+* chain head at 6 records: `e03bf3abc517a5e4e8be601beab03d69aff676998b1bd3ee4d0450dcdc813f69`
+* written to the seller agent's on-chain metadata key `auditRoot`:
+  `310aa5720379c37db09cdcccfdf3c27f08bfdebae586031501bc64314f3b2f0b`
+* read back from the registry:
+  `get_metadata(token_id=1822, key="auditRoot")` → `e03bf3ab…dcdc813f69`
+
+### Explorers
+
+* seller account — https://testnet.ccdscan.io/?dcount=1&dentity=account&dhash=3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP
+* register transaction — https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=b350b604f606d46e394bf750d3ca5fddecb8a1dd7baf7099affb6455bd4ed525
+* payment transaction — https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=017abbdddc1c8e6aad281940d51dc949e2aea0507a08444863d5d819514119d3
+* live dashboard — https://simsue-labs.github.io/trustgate/
+
+**Honest note on the trail:** two earlier register attempts were rejected by the contract
+(`-7211`, an `agentWallet` metadata value the contract would not accept before the wallet existed),
+and one metadata write was rejected (`-7208`) before the anchor value was encoded as the contract
+expects. Those failed transactions are visible on chain; the successful hashes above are the ones
+that carry the state.
 
 ## How trust is decided
 

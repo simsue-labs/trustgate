@@ -4,7 +4,7 @@
 // registration, and it never calls a service whose published Agent Card does not match the hash
 // anchored in the registry.
 import { transferWithMemo } from './chain.js';
-import { verifyCounterparty } from './registry.js';
+import { verifyCounterparty, normalizeSubject } from './registry.js';
 
 export class BuyerError extends Error {}
 
@@ -22,7 +22,7 @@ export async function verifySeller(baseUrl) {
   const badge = (card.capabilities?.extensions ?? []).find((e) => String(e.uri ?? '').includes('concordium-badge'));
   const owner = badge?.params?.owner?.account ?? card.provider?.account ?? null;
   const tokenAddress = badge?.params?.tokenAddress ?? null;
-  const subject = tokenAddress ?? owner;
+  const subject = normalizeSubject(tokenAddress ?? owner);
   if (!subject) throw new BuyerError('seller card carries no Concordium badge block');
   const verdict = await verifyCounterparty(subject);
   if (!verdict.trusted) {
@@ -50,7 +50,7 @@ export async function buyReport({ baseUrl, chain, account, address, maxAmountMic
 
   const price = BigInt(accept.maxAmountRequired);
   if (price > BigInt(maxAmountMicroCcd)) throw new BuyerError(`price ${price} exceeds the spend limit ${maxAmountMicroCcd}`);
-  if (accept.payTo !== seller.owner) {
+  if (normalizeSubject(accept.payTo) !== normalizeSubject(seller.owner)) {
     throw new BuyerError(`payment address ${accept.payTo} is not the verified owner ${seller.owner}`);
   }
   log(`invoice ${invoiceId}: ${price} microCCD (${Number(price) / 1e6} CCD) to ${accept.payTo}`);

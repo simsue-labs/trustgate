@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { AuditLog } from './src/audit.js';
+import { buildSetMetadata } from './src/registry.js';
+const audit = new AuditLog('data/audit.jsonl');
+const head = audit.head();
+console.log('root', head.root, 'len', head.root.length, 'count', head.count);
+const value = Buffer.from(head.root, 'hex');
+console.log('value bytes', value.length);
+const built = await buildSetMetadata({ sender: '3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP', token_id: 1822, key: 'auditRoot', value_hex: value.toString('hex') });
+console.log(JSON.stringify(built).slice(0, 400));

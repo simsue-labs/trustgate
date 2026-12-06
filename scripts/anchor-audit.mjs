@@ -23,7 +23,9 @@ const head = audit.head();
 const state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
 if (!state.tokenId) throw new Error('data/agent.json has no tokenId - register the agent first');
 
-const value = Buffer.from(JSON.stringify({ root: head.root, count: head.count, ts: new Date().toISOString() }), 'utf8');
+// The contract only stores text-safe metadata values, so the anchor is the 64-character hex of the
+// chain head. The record count lives in the published log and in this file; the root is the proof.
+const value = Buffer.from(head.root, 'utf8');
 const built = await buildSetMetadata({
   sender: account.address,
   token_id: state.tokenId,

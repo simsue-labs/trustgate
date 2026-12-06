@@ -24,7 +24,7 @@ const seller = loadAccount(process.env.SELLER_ACCOUNT_FILE ?? 'keys/seller/accou
 const buyer = loadAccount(process.env.BUYER_ACCOUNT_FILE ?? 'keys/buyer/account.export.json');
 const subject = argv.address ?? buyer.address;
 const port = Number(process.env.PORT ?? 4020);
-const baseUrl = `http://localhost:${port}`;
+const baseUrl = `http://127.0.0.1:${port}`;
 
 let child = null;
 async function waitForHealth(timeoutMs = 15000) {
