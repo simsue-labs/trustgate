@@ -24,7 +24,7 @@ const card = await buildAgentCard({
   owner_account: account.address,
   agent_wallet: account.address,
   version: '1.0.0',
-  skills: [
+  skills: process.env.AGENT_SKILLS ? JSON.parse(process.env.AGENT_SKILLS) : [
     {
       id: 'counterparty-report',
       name: 'Counterparty report',
@@ -38,10 +38,12 @@ const card = await buildAgentCard({
       tags: ['audit', 'eu-ai-act'],
     },
   ],
-  services: [
-    { name: 'A2A', endpoint: AGENT_URI, version: '1.0' },
-    { name: 'x402', endpoint: `${PUBLIC_BASE_URL}/api/report`, version: '1' },
-  ],
+  services: process.env.AGENT_SERVICES
+    ? JSON.parse(process.env.AGENT_SERVICES)
+    : [
+        { name: 'A2A', endpoint: AGENT_URI, version: '1.0' },
+        { name: 'x402', endpoint: `${PUBLIC_BASE_URL}/api/report`, version: '1' },
+      ],
 });
 
 const bytes = card.agent_card_json;

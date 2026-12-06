@@ -6,6 +6,7 @@
 // The card bytes served at AGENT_URI are hashed here; that hash is what gets anchored on chain, so
 // anyone can later prove the card they fetched is the one the owner committed to.
 import fs from 'node:fs';
+import { AccountAddress } from '@concordium/web-sdk';
 import { WalletProxyChain, loadAccount, updateContract } from '../src/chain.js';
 import { buildRegister, mcpCall } from '../src/registry.js';
 import { sha256File } from './lib/hash.mjs';
@@ -25,9 +26,18 @@ const built = await buildRegister({
   sender: account.address,
   agent_uri: AGENT_URI,
   metadata_hash_hex: cardHash,
-  ...(process.env.SKIP_INITIAL_METADATA === 'true'
-    ? {}
-    : { initial_metadata: [{ key: 'agentWallet', value_hex: Buffer.from(account.address, 'utf8').toString('hex') }] }),
+  // The contract validates metadata values itself: agentWallet must be the 32 raw address bytes,
+  // and the registry already defaults agentWallet to the owner account, so we only send it on request.
+  ...(process.env.INCLUDE_AGENT_WALLET === 'true'
+    ? {
+        initial_metadata: [
+          {
+            key: 'agentWallet',
+            value_hex: Buffer.from(AccountAddress.fromBase58(account.address).toBuffer()).toString('hex'),
+          },
+        ],
+      }
+    : {}),
 });
 
 console.log(`registering ${AGENT_URI}`);
