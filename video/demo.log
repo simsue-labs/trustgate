@@ -1,0 +1,39 @@
+TrustGate diligence agent listening on :4020 as 3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP
+audit log: data/audit.jsonl (3 records, root 45b5ebe9dea3...)
+seller 3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP
+buyer  3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9 (balance 19936398112 microCCD)
+subject 3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9
+
+  seller verified: token 1822 owner 3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP (https://simsue-labs.github.io/trustgate/.well-known/agent-card.json)
+  invoice 3319acc4e7bd54e667378084: 1000000 microCCD (1 CCD) to 3o8pUpz5i9dtAKDfFStqzoe1XhGhqQN7ZJgnXEh35CHn66CahP
+  paid on chain: 017abbdddc1c8e6aad281940d51dc949e2aea0507a08444863d5d819514119d3
+  report received (settlement 017abbdddc1c8e6aad281940d51dc949e2aea0507a08444863d5d819514119d3)
+
+--- receipt ---
+{
+  "invoiceId": "3319acc4e7bd54e667378084",
+  "txHash": "017abbdddc1c8e6aad281940d51dc949e2aea0507a08444863d5d819514119d3",
+  "paidBy": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+  "amountMicroCcd": "1000000",
+  "reportHash": "afa0316e92e2c5b5556f2f0a667ab3745c563d4614b3f5b1aa3a1a8f67ea5092",
+  "servedAt": "2026-12-06T11:36:01.388Z",
+  "settlement": "ccd:testnet"
+}
+
+--- report.trust ---
+{
+  "verified": true,
+  "tokenId": 1823,
+  "owner": "3kJVozUNXtXwRTbKQiUam6NT9YF36firNVAS4dMy1vbgyhbXD9",
+  "agentUri": "https://simsue-labs.github.io/trustgate/.well-known/buyer-agent-card.json",
+  "reasons": []
+}
+
+--- audit head ---
+{
+  "seq": 5,
+  "hash": "e03bf3abc517a5e4e8be601beab03d69aff676998b1bd3ee4d0450dcdc813f69",
+  "count": 6,
+  "root": "e03bf3abc517a5e4e8be601beab03d69aff676998b1bd3ee4d0450dcdc813f69",
+  "verify": "GET /api/audit"
+}

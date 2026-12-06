@@ -6,6 +6,10 @@ TrustGate is a pay-per-call trust service for agent-to-agent commerce, built on 
 
 Everything here runs end to end on Concordium testnet with real on-chain transactions.
 
+**Demo video (2:47):** [`demo/trustgate-demo.mp4`](demo/trustgate-demo.mp4) ·
+https://simsue-labs.github.io/trustgate/demo/trustgate-demo.mp4
+**Live dashboard:** https://simsue-labs.github.io/trustgate/
+
 ---
 
 ## What it demonstrates

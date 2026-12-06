@@ -11,3 +11,7 @@ audit-log.jsonl
 node_modules/
 npm-debug.log*
 .DS_Store
+
+# video build artefacts (the rendered video is in demo/)
+video/music.mp3
+video/list.txt
