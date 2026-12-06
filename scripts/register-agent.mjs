@@ -25,7 +25,9 @@ const built = await buildRegister({
   sender: account.address,
   agent_uri: AGENT_URI,
   metadata_hash_hex: cardHash,
-  initial_metadata: [{ key: 'agentWallet', value_hex: Buffer.from(account.address, 'utf8').toString('hex') }],
+  ...(process.env.SKIP_INITIAL_METADATA === 'true'
+    ? {}
+    : { initial_metadata: [{ key: 'agentWallet', value_hex: Buffer.from(account.address, 'utf8').toString('hex') }] }),
 });
 
 console.log(`registering ${AGENT_URI}`);

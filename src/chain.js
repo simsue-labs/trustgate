@@ -152,10 +152,11 @@ export async function buildContractUpdate(account, { contract, receiveName, para
     header: header(account.address, nonce, { energy }),
     type: web.AccountTransactionType.Update,
     payload: {
-      contractAddress: web.ContractAddress.create(contract.index, contract.subindex),
+      address: web.ContractAddress.create(contract.index, contract.subindex),
       receiveName: web.ReceiveName.fromStringUnchecked(receiveName),
       amount: web.CcdAmount.fromMicroCcd(amountMicroCcd),
       message: web.Parameter.fromHexString(parameterHex),
+      maxContractExecutionEnergy: web.Energy.create(energy),
     },
   };
 }
